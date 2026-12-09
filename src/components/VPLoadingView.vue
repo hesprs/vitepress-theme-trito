@@ -4,7 +4,12 @@
 			<div v-if="show" class="loading" @click="show = false">
 				<VPImage
 					v-if="theme.logoLarge"
-					style="max-width: 800px; max-height: 500px; width: 90%"
+					style="
+						max-width: 800px;
+						max-height: 500px;
+						width: 90%;
+						animation: loading 3s infinite;
+					"
 					:image="theme.logoLarge"
 				/>
 				<span :class="{ show: showTip }" class="tip">{{

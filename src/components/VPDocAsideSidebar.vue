@@ -3,9 +3,9 @@ import VPSidebarGroup from './VPSidebarGroup.vue';
 import useData from '@/composables/data';
 import { useI18n } from '@/composables/i18n';
 import { useLayout } from '@/composables/layout';
-import { IconMenu2, IconChevronDown } from '@tabler/icons-vue';
+import { IconChevronDown, IconMenu2 } from '@tabler/icons-vue';
 import { useElementSize } from '@vueuse/core';
-import { watch, ref, useTemplateRef } from 'vue';
+import { ref, useTemplateRef, watch } from 'vue';
 import type { Ref } from 'vue';
 
 const i18n = useI18n();

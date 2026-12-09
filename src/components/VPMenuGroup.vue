@@ -3,9 +3,7 @@
 	setup
 	generic="
 		T extends
-			| TritoTheme.NavItemComponent
-			| TritoTheme.NavItemChildren
-			| TritoTheme.NavItemWithLink
+			TritoTheme.NavItemComponent | TritoTheme.NavItemChildren | TritoTheme.NavItemWithLink
 	"
 >
 import VPMenuLink from './VPMenuLink.vue';

@@ -4,7 +4,7 @@ import useData from '@/composables/data';
 import { useI18n } from '@/composables/i18n';
 import { useLayout } from '@/composables/layout';
 import { useActiveAnchor } from '@/composables/outline';
-import { IconVocabulary, IconChevronDown } from '@tabler/icons-vue';
+import { IconChevronDown, IconVocabulary } from '@tabler/icons-vue';
 import { useElementSize } from '@vueuse/core';
 import { ref, useTemplateRef, watch } from 'vue';
 
