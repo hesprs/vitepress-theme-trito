@@ -136,7 +136,8 @@ export function mergeHead(...headArrays: Array<Array<HeadConfig>>): Array<HeadCo
 			const key = `${keyAttr[0]}=${keyAttr[1]}`;
 			const existingIndex = metaKeyMap.get(key);
 
-			if (existingIndex !== undefined) merged[existingIndex] = tag; // Replace existing tag
+			if (existingIndex !== undefined)
+				merged[existingIndex] = tag; // Replace existing tag
 			else {
 				metaKeyMap.set(key, merged.length);
 				merged.push(tag);

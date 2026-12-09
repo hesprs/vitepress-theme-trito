@@ -119,8 +119,7 @@ export type SiteData<ThemeConfig = any> = {
 };
 
 export type HeadConfig =
-	| [string, Record<string, string>]
-	| [string, Record<string, string>, string];
+	[string, Record<string, string>] | [string, Record<string, string>, string];
 
 export type PageDataPayload = { path: string; pageData: PageData };
 

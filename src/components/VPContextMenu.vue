@@ -200,10 +200,7 @@ const checkClickType = (target: HTMLElement) => {
 	if (!target?.tagName) return false;
 	const select = window.getSelection()?.toString() || '';
 	selection.data = (select.length > 0 ? select : target) as
-		| string
-		| HTMLImageElement
-		| HTMLLinkElement
-		| undefined;
+		string | HTMLImageElement | HTMLLinkElement | undefined;
 	switch (target.tagName) {
 		case 'A': {
 			selection.type = 'link';
