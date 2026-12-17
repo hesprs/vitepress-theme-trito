@@ -1,5 +1,5 @@
 <h1 align="center">
-    <img src="assets/logo.svg" alt="JSON Canvas Viewer logo" width="280px">
+    <img src="assets/logo.svg" alt="Trito logo" width="280px">
     <br />
     Trito
     <br />

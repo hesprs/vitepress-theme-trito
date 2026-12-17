@@ -68,7 +68,7 @@ function scrollToTop() {
 			{{ theme.i18n?.returnToTop ?? i18n.returnToTop }}
 			<IconArrowBarToUp class="icon" />
 		</button>
-		<Teleport defer to=".VPNav">
+		<Teleport to="body">
 			<Transition name="fadeDown">
 				<div v-if="open" ref="items" class="items" @click="onItemClick">
 					<div class="header">
@@ -113,7 +113,7 @@ function scrollToTop() {
 	margin-right: -4px;
 	height: 16px;
 	width: 16px;
-	transform: rotate(0) /*rtl:rotate(180deg)*/;
+	transform: rotate(0);
 	transition: transform 0.25s;
 }
 
@@ -124,7 +124,6 @@ function scrollToTop() {
 }
 
 .open > .icon {
-	/*rtl:ignore*/
 	transform: rotate(-90deg);
 }
 
@@ -141,7 +140,7 @@ function scrollToTop() {
 	max-height: calc(100vh - var(--vp-nav-empty));
 	overflow: hidden auto;
 	box-shadow: var(--vp-shadow-3);
-	z-index: 100;
+	z-index: var(--vp-z-index-nav);
 }
 
 @media (min-width: 960px) {

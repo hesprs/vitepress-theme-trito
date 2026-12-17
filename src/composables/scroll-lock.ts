@@ -56,10 +56,10 @@ let eventLockCount = 0;
 let initialOverflow: string | undefined;
 let initialGutter: string | undefined;
 
-function lockOverflow() {
+function lockOverflow(reserveGutter: boolean) {
 	if (++overflowLockCount > 1) return;
 	const html = document.documentElement;
-	if (!getComputedStyle(html).scrollbarGutter.includes('stable')) {
+	if (reserveGutter && !getComputedStyle(html).scrollbarGutter.includes('stable')) {
 		initialGutter = html.style.scrollbarGutter;
 		html.style.scrollbarGutter = 'stable';
 	}
@@ -104,11 +104,10 @@ function useBodyScrollLock() {
 
 	function lock() {
 		if (isLocked.value) return;
-		useEvents =
-			window.innerWidth > document.documentElement.clientWidth &&
-			!CSS.supports('scrollbar-gutter', 'stable');
+		const scrollbarTakesSpace = window.innerWidth > document.documentElement.clientWidth;
+		useEvents = scrollbarTakesSpace && !CSS.supports('scrollbar-gutter', 'stable');
 		if (useEvents) lockEvents();
-		else lockOverflow();
+		else lockOverflow(scrollbarTakesSpace);
 		isLocked.value = true;
 	}
 

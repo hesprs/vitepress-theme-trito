@@ -32,7 +32,9 @@ const component = computed(() => tag || (href ? 'a' : 'button'));
 
 <style scoped>
 .VPButton {
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
 	border: 1px solid transparent;
 	text-align: center;
 	font-weight: 600;
@@ -54,14 +56,14 @@ const component = computed(() => tag || (href ? 'a' : 'button'));
 .VPButton.medium {
 	border-radius: 20px;
 	padding: 0 20px;
-	line-height: 38px;
+	height: 40px;
 	font-size: 14px;
 }
 
 .VPButton.big {
 	border-radius: 24px;
 	padding: 0 24px;
-	line-height: 46px;
+	height: 48px;
 	font-size: 16px;
 }
 

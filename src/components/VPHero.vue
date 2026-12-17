@@ -216,6 +216,7 @@ const { heroImageSlotExists } = inject(layoutInfoInjectionKey) as LayoutInfo;
 	height: 250px;
 	width: 250px;
 	background-image: var(--vp-home-hero-image-background-image);
+	will-change: filter;
 	filter: var(--vp-home-hero-image-filter);
 	transform: translate(-50%, -50%);
 	z-index: -1;

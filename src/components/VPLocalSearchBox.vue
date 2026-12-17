@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import useData from '@/composables/data';
 import useBodyScrollLock from '@/composables/scroll-lock';
-import { escapeRegExp, pathToFile } from '@/shared';
+import { escapeRegExp, pathToFile, tokenizeSearchText } from '@/shared';
 import LRUCache from '@/support/lru';
 import createSearchTranslate from '@/support/translation';
 import localSearchIndex from '@localSearchIndex';
@@ -69,6 +69,7 @@ const searchIndex = computedAsync(async () =>
 					theme.value.search.options?.miniSearch?.searchOptions),
 			},
 			storeFields: ['title', 'titles'],
+			tokenize: tokenizeSearchText,
 			...(theme.value.search?.provider === 'local' &&
 				theme.value.search.options?.miniSearch?.options),
 		}),

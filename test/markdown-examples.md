@@ -82,28 +82,68 @@ export default {
 **Input**
 
 ```md
-::: info This is an info box. :::
+::: info
 
-::: tip This is a tip. :::
+This is an info box.
 
-::: warning This is a warning. :::
+:::
 
-::: danger This is a dangerous warning. :::
+::: tip
 
-::: details This is a details block. :::
+This is a tip.
+
+:::
+
+::: warning
+
+This is a warning.
+
+:::
+
+::: danger
+
+This is a dangerous warning.
+
+:::
+
+::: details
+
+This is a details block.
+
+:::
 ```
 
 **Output**
 
-::: info This is an info box. :::
+::: info
 
-::: tip This is a tip. :::
+This is an info box.
 
-::: warning This is a warning. :::
+:::
 
-::: danger This is a dangerous warning. :::
+::: tip
 
-::: details This is a details block. :::
+This is a tip.
+
+:::
+
+::: warning
+
+This is a warning.
+
+:::
+
+::: danger
+
+This is a dangerous warning.
+
+:::
+
+::: details
+
+This is a details block.
+
+:::
 
 ## Lists
 
@@ -117,28 +157,18 @@ export default {
 1. one
 2. two
 3. three
-4. three-one
-5. three-two
-6. four
+   1. three-one
+   2. three-two
+4. four
 
 ## Headings
 
 ## Heading 2
 
-## Heading 2
-
 ### Heading 3
-
-### Heading 3
-
-### Heading 3
-
-#### Heading 4
 
 #### Heading 4
 
 ## More
-
-![preview image of a document page with light and dark theme](https://github.com/hesprs/vitepress-theme-trito/raw/main/assets/preview2.png)
 
 Check out the documentation for the [full list of markdown extensions](https://vitepress.dev/guide/markdown).
