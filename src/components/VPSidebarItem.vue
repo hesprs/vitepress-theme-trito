@@ -207,7 +207,7 @@ function onCaretClick() {
 }
 
 .VPSidebarItem.collapsed .caret-icon {
-	transform: rotate(0) /*rtl:rotate(180deg)*/;
+	transform: rotate(0);
 }
 
 .VPSidebarItem.level-1 .items,

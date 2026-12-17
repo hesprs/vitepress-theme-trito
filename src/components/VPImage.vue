@@ -17,8 +17,8 @@ defineOptions({ inheritAttrs: false });
 			:alt="alt ?? (typeof image === 'string' ? '' : image.alt || '')"
 		/>
 		<template v-else>
-			<VPImage class="dark" :image="image.dark" :alt="image.alt" v-bind="$attrs" />
-			<VPImage class="light" :image="image.light" :alt="image.alt" v-bind="$attrs" />
+			<VPImage class="dark" :image="image.dark" :alt="alt ?? image.alt" v-bind="$attrs" />
+			<VPImage class="light" :image="image.light" :alt="alt ?? image.alt" v-bind="$attrs" />
 		</template>
 	</template>
 </template>

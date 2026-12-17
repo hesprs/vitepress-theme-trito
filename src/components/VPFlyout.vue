@@ -13,7 +13,7 @@ defineProps<{
 }>();
 
 const open = ref(false);
-const menuLeft = ref(0);
+const menuStyle = ref({ left: '', top: '' });
 const flyout = useTemplateRef('flyout');
 const buttonRef = useTemplateRef('buttonRef');
 const handleClickOutside = (e: PointerEvent) => {
@@ -30,8 +30,8 @@ onUnmounted(() => {
 
 watch(open, (value) => {
 	if (!buttonRef.value || !value) return;
-	const boundingRect = buttonRef.value.getBoundingClientRect();
-	menuLeft.value = boundingRect.left + boundingRect.width / 2;
+	const { bottom, left, width } = buttonRef.value.getBoundingClientRect();
+	menuStyle.value = { left: `${left + width / 2}px`, top: `${bottom + 10}px` };
 });
 </script>
 
@@ -53,17 +53,13 @@ watch(open, (value) => {
 				<IconChevronDown v-if="!noChevron" class="text-icon" />
 			</span>
 
-			<span v-else class="vpi-more-horizontal icon" />
+			<span v-else class="vpi-ellipsis icon" />
 		</button>
 
-		<Teleport defer to=".VPNav">
+		<!-- VitePress SSG materializes only body-targeted teleports into the HTML, any other selector breaks hydration -->
+		<Teleport to="body">
 			<Transition name="fadeDown">
-				<div
-					class="menu"
-					v-if="open"
-					@mouseleave="open = false"
-					:style="{ left: `${menuLeft}px` }"
-				>
+				<div class="menu" v-if="open" @mouseleave="open = false" :style="menuStyle">
 					<VPMenu :items>
 						<slot />
 					</VPMenu>
@@ -101,9 +97,9 @@ watch(open, (value) => {
 .menu {
 	display: flex;
 	justify-content: center;
-	position: absolute;
-	top: calc(100% + 10px);
+	position: fixed;
 	width: 0;
 	overflow: visible;
+	z-index: var(--vp-z-index-nav);
 }
 </style>

@@ -198,6 +198,37 @@ export function treatAsHtml(filename: string): boolean {
 	return ext === undefined || !KNOWN_EXTENSIONS.has(ext.toLowerCase());
 }
 
+// Same as the default of MiniSearch's `tokenize`
+const SPACE_OR_PUNCTUATION_RE = /[\n\r\p{Z}\p{P}]+/u;
+// Runs of characters from scripts written without spaces between words
+const UNSPACED_RUN_RE =
+	/[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]+|[^\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]+/gu;
+const UNSPACED_START_RE = /^[\p{scx=Han}\p{scx=Hiragana}\p{scx=Katakana}]/u;
+
+let segmenter: Intl.Segmenter | undefined;
+
+/**
+ * Tokenizer of the local search, mirroring the one vitepress uses when it builds the index. Splits
+ * on spaces and punctuation like MiniSearch, then segments runs of Chinese or Japanese characters,
+ * which are written without spaces between words. Queries must use the same tokenizer as the index
+ * or CJK search stops matching. Browsers without `Intl.Segmenter` fall back to the plain split.
+ */
+export function tokenizeSearchText(text: string): Array<string> {
+	const terms = text.split(SPACE_OR_PUNCTUATION_RE);
+	if (typeof Intl.Segmenter !== 'function') return terms;
+	const seg = (segmenter ??= new Intl.Segmenter(undefined, { granularity: 'word' }));
+	return terms.flatMap((term) => {
+		// An empty term has no runs
+		const runs = term.match(UNSPACED_RUN_RE);
+		if (!runs) return term;
+		return runs.flatMap((run) =>
+			UNSPACED_START_RE.test(run)
+				? Array.from(seg.segment(run), (part) => part.segment)
+				: run,
+		);
+	});
+}
+
 // https://github.com/sindresorhus/escape-string-regexp/blob/ba9a4473850cb367936417e97f1f2191b7cc67dd/index.js
 export function escapeRegExp(str: string) {
 	return str.replace(/[|\\{}()[\]^$+*?.]/g, String.raw`\$&`).replace(/-/g, String.raw`\x2d`);

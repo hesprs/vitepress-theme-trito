@@ -38,7 +38,7 @@
 		"fix": "oxlint --fix && bun fmt",
 		"check": "vue-tsc && bun fmt --check && oxlint",
 		"dev": "vitepress dev test",
-		"build:test": "vitepress build test",
+		"compile:test": "vitepress build test",
 		"preview": "vitepress preview test"
 	},
 	"dependencies": {
