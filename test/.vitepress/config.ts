@@ -25,10 +25,7 @@ export default defineConfig<ThemeConfig>({
 	srcDir: p('.'),
 	themeConfig: {
 		aside: 'left',
-		footer: {
-			copyright: 'Copyright © 2026 Hesprs',
-			message: 'Released under the MIT License.',
-		},
+		footer: { copyright: 'Copyright', message: 'Released under the MIT License.' },
 		logo: { alt: 'Website logo', src: '/logo.svg' },
 		logoLarge: { alt: 'Website logo', src: '/logo.svg' },
 		nav: [
